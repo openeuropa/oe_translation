@@ -95,13 +95,11 @@ function oe_translation_multivalue_widgets() {
 /**
  * Get a list of the field types we are altering.
  *
- * @todo make this extendable.
- *
  * @return string[]
  *   The field IDs.
  */
 function oe_translation_multivalue_field_types() {
-  return [
+  $field_types = [
     'link',
     'address',
     'description_list_field',
@@ -110,6 +108,9 @@ function oe_translation_multivalue_field_types() {
     'timeline_field',
     'typed_link',
   ];
+  \Drupal::moduleHandler()->alter('oe_translation_multivalue_field_types', $field_types);
+
+  return $field_types;
 }
 
 /**
@@ -119,6 +120,11 @@ function oe_translation_multivalue_field_widget_complete_form_alter(&$field_widg
   $widgets = oe_translation_multivalue_widgets();
   $widget = $context['widget'];
   if (!in_array($widget->getPluginId(), $widgets)) {
+    return;
+  }
+  // The widgets handling multiple values don't have a form element per delta
+  // so they need to keep the translation IDs themselves.
+  if (!empty($widget->getPluginDefinition()['multiple_values'])) {
     return;
   }
   $items = $context['items'];
