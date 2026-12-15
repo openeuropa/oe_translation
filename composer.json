@@ -42,7 +42,7 @@
         "openeuropa/oe_testing_utils": "dev-main",
         "symfony/property-access": "^6 || ^7",
         "symfony/property-info": "^6 || ^7",
-        "php-standard-library/php-standard-library": "^4.3",
+        "php-standard-library/php-standard-library": "^4.3 || ^5 || ^6",
         "symfony/serializer": "^6 || ^7"
     },
     "_readme": [
